@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17191a">
+<title>All Rounder Chacha Cafe | 24×7 Delivery, Menu &amp; WhatsApp Order</title>
+<meta name="description" content="All Rounder Chacha Cafe: parathas, tandoor, biryani, momos, rolls and authentic mutton specials. 24×7 delivery. Order on WhatsApp.">
+<link rel="icon" href="assets/logo-sm.png">
+<!-- Open Graph: after you get your domain, change these two to full links, e.g. https://yourdomain.in/assets/og.jpg -->
+<meta property="og:type" content="restaurant.restaurant">
+<meta property="og:title" content="All Rounder Chacha Cafe | 24×7 Delivery">
+<meta property="og:description" content="Full menu, mutton specials and easy WhatsApp ordering.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"All Rounder Chacha Cafe",
+"telephone":"+919699922818","servesCuisine":["Indian","Chinese","Fast food"],"image":"assets/og.jpg",
+"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"}}
+</script>
+<!-- Analytics (optional): paste ONE privacy-friendly snippet here, e.g. Cloudflare Web Analytics, before </head>. -->
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to menu</a>
+
+<header class="top" id="topbar"><div class="wrap top-in">
+<a class="brand" href="#top"><img src="assets/logo-sm.png" alt="" width="46" height="46"><span>All Rounder Chacha<small>CAFE · 24×7 DELIVERY</small></span></a>
+<button class="cartbtn" id="topCart" aria-haspopup="dialog">🛒 Cart (<span id="hc">0</span>)</button>
+</div></header>
+
+<main id="main" class="wrap">
+<section class="hero" id="top" aria-labelledby="heroTitle">
+<div class="hero-copy">
+<span class="badge">● 24×7 DELIVERY</span>
+<h1 id="heroTitle">All Rounder Chacha Cafe</h1>
+<p class="lead">Parathas, tandoor, biryani, momos, rolls and authentic mutton specials, at your door any time of day.</p>
+<div class="chips" id="heroChips"></div>
+<div class="cta-row">
+<a class="cta" id="orderNow" href="#popular">Order Now</a>
+<a class="cta ghost" id="callNow" href="tel:+919699922818">📞 Call us</a>
+</div>
+</div>
+<div class="hero-photo"><img src="assets/curry.jpg" alt="Mutton curry served in a copper handi" width="440" height="320" fetchpriority="high"></div>
+</section>
+
+<section id="popular" class="sec" aria-labelledby="popTitle">
+<h2 id="popTitle">Popular picks<span>Start here if you are not sure what to order</span></h2>
+<div class="pop-grid" id="popGrid"></div>
+</section>
+
+<div class="controls">
+<label class="sr" for="q">Search the menu</label>
+<input id="q" type="search" placeholder="Search any dish…" autocomplete="off">
+<div class="tabs" id="tabs" role="group" aria-label="Menu categories"></div>
+</div>
+<div class="sum" id="sum" aria-live="polite"></div>
+<div id="menu"></div>
+
+<footer class="foot">
+<strong>ALL ROUNDER CHACHA CAFE</strong>
+<p>Order on WhatsApp: <a href="https://wa.me/919699922818" target="_blank" rel="noopener">+91 96999 22818</a><br>Call: <span id="footCalls"></span></p>
+<div id="trustFoot"></div>
+<div class="pay" id="payFoot"></div>
+<p class="small">Privacy: your name and address are used only to prepare your order and are sent only to us on WhatsApp. They are saved on your phone only if you tick “Remember my details”.</p>
+</footer>
+</main>
+
+<div class="bar" id="bar"><button id="barBtn"><span><b id="bn">0</b> items · View cart</span><span id="bt">₹0</span></button></div>
+<div class="shade" id="shade"></div>
+<div class="toast" id="toast" aria-hidden="true"></div>
+<div class="sr" id="live" aria-live="polite" aria-atomic="true"></div>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true" tabindex="-1">
+<div class="dh"><h2 id="dTitle">Order summary <span id="dCount"></span></h2><button class="x" id="close" aria-label="Close cart">×</button></div>
+<div class="db">
+<div id="rows"></div>
+
+<fieldset class="form">
+<legend>Your details</legend>
+<div class="f"><label for="cname">Name <span class="req" aria-hidden="true">*</span></label><input id="cname" autocomplete="name" aria-required="true" aria-describedby="e-cname"><span class="ferr" id="e-cname"></span></div>
+<div class="two">
+<div class="f"><label for="cmode">Order type</label><select id="cmode"><option>Delivery</option><option>Takeaway</option></select></div>
+<div class="f"><label for="cpay">Payment</label><select id="cpay"><option>Pay by UPI</option><option>Cash</option></select></div>
+</div>
+<div class="f" id="addrWrap"><label for="caddr">Delivery address <span class="req" aria-hidden="true">*</span></label><textarea id="caddr" rows="2" autocomplete="street-address" aria-required="true" aria-describedby="e-caddr" placeholder="House no., area, landmark"></textarea><span class="ferr" id="e-caddr"></span></div>
+<div class="f"><label for="cnote">Note for the kitchen <span class="opt-l">(optional)</span></label><input id="cnote" placeholder="Less spicy, extra onion…"></div>
+<div class="f"><label for="csmoke">🚬 Cigarettes <span class="opt-l">(optional, 18+ only)</span></label><textarea id="csmoke" rows="2" placeholder="Brand, box or piece, how many. e.g. Gold Flake Kings – 1 box"></textarea></div>
+<div class="f"><label for="cdrink">🥤 Cold drinks <span class="opt-l">(optional)</span></label><textarea id="cdrink" rows="2" placeholder="Name, size, how many. e.g. Coca-Cola 750ml – 2"></textarea></div>
+<p class="hint">Price of cigarettes and cold drinks is confirmed by the shop on WhatsApp.</p>
+<label class="chk"><input type="checkbox" id="cremember"> Remember my name and address on this device <button type="button" class="linkbtn" id="forget">Clear saved</button></label>
+</fieldset>
+
+<div class="tot"><span>Subtotal</span><span id="ts">₹0</span></div>
+<div class="tot d" id="tdr"><span>Mutton discount</span><span id="td">-₹0</span></div>
+<div class="tot g"><span>Total</span><span id="tt">₹0</span></div>
+
+<div id="trustBox"></div>
+<div class="pay" id="payBox"></div>
+</div>
+<div class="dfoot">
+<div class="err" id="err" role="alert"></div>
+<p class="shot" id="shot">📎 After paying by UPI, attach the payment screenshot in the WhatsApp chat.</p>
+<button class="wa" id="send">Place ₹0 Order on WhatsApp</button>
+</div>
+</aside>
+
+<script src="menu-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
